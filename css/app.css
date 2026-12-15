@@ -383,3 +383,12 @@ html, body { overflow-x: hidden; }
 .tr-click { cursor: pointer; }
 .tr-click:hover td { background: #f6f9f9; }
 @media (max-width: 600px) { .tbl-master th:last-child, .tbl-master td.actions { display: none; } }
+
+/* iOS Safari: Datums- und Dateifelder haben eine eigene Mindestbreite und ragen sonst aus dem Rahmen */
+input, select, textarea { max-width: 100%; min-width: 0; }
+input[type=date], input[type=time] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; width: 100%; text-align: left; }
+input[type=date]::-webkit-date-and-time-value { text-align: left; }
+input[type=date]::-webkit-calendar-picker-indicator { margin-left: auto; }
+.grid2 > *, .grid3 > *, label, .check-edit, fieldset { min-width: 0; }
+.file-label { max-width: 100%; overflow: hidden; }
+.file-label input[type=file] { min-width: 0; max-width: 100%; flex: 1 1 100%; font-size: .9rem; }
