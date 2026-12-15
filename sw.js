@@ -1,6 +1,6 @@
 // Service Worker: App offline verfügbar machen (Daten liegen ohnehin lokal in IndexedDB).
 // Bei jeder Änderung an den Dateien VERSION erhöhen, damit Tablets das Update laden.
-const VERSION = 'wzv-v1.0.2';
+const VERSION = 'wzv-v1.0.3';
 const FILES = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/store.js', './js/db.js', './js/model.js', './js/ui.js', './js/icons.js', './js/scanner.js',
@@ -10,7 +10,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -21,7 +21,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request).then((res) => {
+    // cache: 'no-cache' = immer beim Server nachfragen (sonst hält der Browser-Cache alte Dateien bis zu 10 Min.)
+    fetch(e.request, { cache: 'no-cache' }).then((res) => {
       const copy = res.clone();
       caches.open(VERSION).then((c) => c.put(e.request, copy));
       return res;

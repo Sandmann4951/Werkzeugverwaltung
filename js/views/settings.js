@@ -89,7 +89,7 @@ export function renderSettings(root) {
       <button class="btn btn-ghost btn-danger-text" data-reset>${icon('trash')} Alle Daten löschen</button>
     </div>
   </section>
-  <p class="hint center">Werkzeugverwaltung · Version 1.0 · Daten lokal gespeichert</p>`;
+  <p class="hint center">Werkzeugverwaltung · Version 1.0.3 · Daten lokal gespeichert</p>`;
 
   root.onclick = async (e) => {
     const b = e.target.closest('button, tr[data-edit]');

@@ -133,7 +133,19 @@ async function init() {
   route();
   resetIdle();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      reg.update().catch(() => {});
+      // Beim Zurückkehren in die App nach Updates schauen
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(() => {});
+    // Neue Version übernommen → einmal neu laden, damit alle Dateien aktuell sind
+    let reloaded = false;
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloaded || document.querySelector('.modal-backdrop')) return;
+      reloaded = true;
+      location.reload();
+    });
   }
 }
 init();
