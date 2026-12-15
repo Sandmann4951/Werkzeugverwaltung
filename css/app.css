@@ -365,3 +365,21 @@ div[data-pane] { overflow-x: auto; }
 @page labelsheet { size: A4; margin: 0; }
 @page labelroll { size: 62mm 29mm; margin: 0; }
 .nowrap { white-space: nowrap; }
+
+/* Mobil: nichts darf die Seite seitlich verbreitern */
+html, body { overflow-x: hidden; }
+.main, .card { min-width: 0; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tbl-master td, .tbl-master th { white-space: nowrap; }
+.tbl-master td:first-child { white-space: normal; }
+@media (max-width: 600px) {
+  .card { padding: .9rem .85rem; }
+  .card-head h2 { font-size: 1.02rem; }
+  .tbl th { font-size: .7rem; padding: .5rem .4rem; }
+  .tbl td { padding: .5rem .4rem; }
+  .tbl .icon-btn { width: 38px; height: 38px; }
+  .page-head h1 { font-size: 1.2rem; }
+}
+.tr-click { cursor: pointer; }
+.tr-click:hover td { background: #f6f9f9; }
+@media (max-width: 600px) { .tbl-master th:last-child, .tbl-master td.actions { display: none; } }

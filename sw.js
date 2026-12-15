@@ -1,6 +1,6 @@
 // Service Worker: App offline verfügbar machen (Daten liegen ohnehin lokal in IndexedDB).
 // Bei jeder Änderung an den Dateien VERSION erhöhen, damit Tablets das Update laden.
-const VERSION = 'wzv-v1.0.0';
+const VERSION = 'wzv-v1.0.2';
 const FILES = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/store.js', './js/db.js', './js/model.js', './js/ui.js', './js/icons.js', './js/scanner.js',

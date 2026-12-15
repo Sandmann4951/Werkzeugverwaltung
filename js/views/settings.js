@@ -7,8 +7,8 @@ import { checksOf } from './common.js';
 const MASTER = {
   categories: {
     title: 'Kategorien & Prüfintervalle',
-    hint: 'Standard-Intervalle gelten für alle Geräte der Kategorie, solange am Gerät kein eigenes Intervall eingetragen ist.',
-    cols: [['name', 'Name'], ['calibIntervalMonths', 'Kalibrierung (Mon.)'], ['dguvIntervalMonths', 'DGUV (Mon.)']],
+    hint: 'Intervalle in Monaten. Sie gelten für alle Geräte der Kategorie, solange am Gerät kein eigenes Intervall eingetragen ist.',
+    cols: [['name', 'Name'], ['calibIntervalMonths', 'Kalibr.'], ['dguvIntervalMonths', 'DGUV']],
     fields: (d) => `
       <label>Name *<input name="name" value="${esc(d.name || '')}" required></label>
       <div class="grid2">
@@ -53,10 +53,10 @@ export function renderSettings(root) {
   <section class="card">
     <div class="card-head"><h2>${cfg.title} <small>${S.state[store].length}</small></h2><button class="btn btn-sm btn-primary" data-add="${store}">${icon('plus')} Neu</button></div>
     <p class="hint">${cfg.hint}</p>
-    ${S.state[store].length ? `<table class="tbl tbl-master"><thead><tr>${cfg.cols.map(([, l]) => `<th>${l}</th>`).join('')}<th></th></tr></thead><tbody>
-      ${sorted(S.state[store]).map((r) => `<tr>${cfg.cols.map(([k]) => `<td>${cell(store, k, r)}</td>`).join('')}
+    ${S.state[store].length ? `<div class="table-scroll"><table class="tbl tbl-master"><thead><tr>${cfg.cols.map(([, l]) => `<th>${l}</th>`).join('')}<th></th></tr></thead><tbody>
+      ${sorted(S.state[store]).map((r) => `<tr class="tr-click" data-edit="${store}" data-id="${esc(r.id)}">${cfg.cols.map(([k]) => `<td>${cell(store, k, r)}</td>`).join('')}
         <td class="actions"><button class="icon-btn" data-edit="${store}" data-id="${esc(r.id)}" title="Bearbeiten">${icon('edit')}</button><button class="icon-btn" data-del="${store}" data-id="${esc(r.id)}" title="Löschen">${icon('trash')}</button></td></tr>`).join('')}
-    </tbody></table>` : '<p class="hint">Noch keine Einträge.</p>'}
+    </tbody></table></div>` : '<p class="hint">Noch keine Einträge.</p>'}
   </section>`).join('')}
 
   <section class="card">
@@ -92,8 +92,9 @@ export function renderSettings(root) {
   <p class="hint center">Werkzeugverwaltung · Version 1.0 · Daten lokal gespeichert</p>`;
 
   root.onclick = async (e) => {
-    const b = e.target.closest('button');
+    const b = e.target.closest('button, tr[data-edit]');
     if (!b) return;
+    if (b.tagName === 'TR') { editMaster(b.dataset.edit, S.byId(S.state[b.dataset.edit], b.dataset.id)); return; }
     if (b.dataset.add) editMaster(b.dataset.add, null);
     if (b.dataset.edit) editMaster(b.dataset.edit, S.byId(S.state[b.dataset.edit], b.dataset.id));
     if (b.dataset.del) {
@@ -155,8 +156,15 @@ function editMaster(store, row) {
   const cfg = MASTER[store];
   modal(`${row ? 'Bearbeiten' : 'Neu'}: ${cfg.title}`, `
     <form data-f>${cfg.fields(row || {})}
-      <div class="form-actions"><button type="button" class="btn" data-close>Abbrechen</button><button class="btn btn-primary">Speichern</button></div>
+      <div class="form-actions">${row ? '<button type="button" class="btn btn-ghost btn-danger-text" data-del-row style="margin-right:auto">Löschen</button>' : ''}<button type="button" class="btn" data-close>Abbrechen</button><button class="btn btn-primary">Speichern</button></div>
     </form>`, (root, close) => {
+    root.querySelector('[data-del-row]')?.addEventListener('click', async () => {
+      if (S.masterInUse(store, row.id)) {
+        toast(store === 'employees' ? 'Mitarbeiter hat Ausleihhistorie – bitte stattdessen auf „inaktiv“ setzen.' : 'Wird noch von Geräten verwendet – bitte zuerst dort ändern.', 'bad');
+        return;
+      }
+      if (await confirmDialog('Eintrag löschen?', { okLabel: 'Löschen', danger: true })) { await S.deleteMaster(store, row.id); close(true); }
+    });
     root.querySelector('[data-f]').addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = formData(e.target);
