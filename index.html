@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14303f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Werkzeuge">
+  <title>Werkzeug- &amp; Messmittelverwaltung</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 24 24" class="brand-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 1.7-1.7a4 4 0 0 1-5-5L3 7.7 7.7 3l3.3 3.3a4 4 0 0 1 3.7 0z"/></svg>
+      <span><b>Werkzeug &amp; Messmittel</b><small id="company"></small></span>
+    </a>
+    <span id="clock" class="clock"></span>
+  </header>
+  <nav id="nav" class="nav no-print" aria-label="Hauptnavigation"></nav>
+  <main id="main" class="main"><div class="empty"><p>Lade …</p></div></main>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="vendor/jsQR.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

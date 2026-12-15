@@ -1,0 +1,10 @@
+{
+  "name": "werkzeugverwaltung",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Werkzeug- und Messmittelverwaltung (Ausleihe, Kalibrierung, DGUV-Prüfung) als Web-App",
+  "scripts": {
+    "start": "npx --yes http-server -c-1 -p 8080 .",
+    "test": "node --test tests/model.test.mjs"
+  }
+}
